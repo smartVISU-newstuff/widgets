@@ -5,7 +5,7 @@ target elements a unique ID, e.g. 'myID' which is automatically concatenated wit
 ## Enable / disable flipswitch
 Thread in the forum: https://knx-user-forum.de/forum/supportforen/smartvisu/1928558-basic-flip-taster-sperren
 
-Task: enable/disable flipswitch for an item 'myItem' dependig on the value of a second item 'myValue'. The threshod for myValue is e.g. 50.
+Task: enable/disable flipswitch for an item 'myItem' dependig on the value of a second item 'myValue'. The threshold for myValue is e.g. 50.
 
 Solution:
 ```
@@ -15,6 +15,8 @@ Solution:
 
 Result:
 ![disable](https://github.com/smartVISU-newstuff/widgets/assets/60430485/78b1006f-2767-409a-bcac-b9cea5ca4168)
+
+Note: there is a widget disable method sinxe v3.6 and a widget "basic.disable" which simplifies disabling widgets and adds a "locked" badge.
 
 
 ## Hysteresis for basic.symbol
@@ -119,3 +121,32 @@ function myScript(id, VAR){
 ```
 Result:
 ![functionCall](https://github.com/smartVISU-newstuff/widgets/assets/17801971/9eeb9acd-da59-440b-8a33-01a52206122c)
+
+
+## Passing parameters to an iFrame, e.g. Maps
+
+Task: track the position of a device on a map with two items holding geo coordinates
+
+Thread in the forum: https://knx-user-forum.de/forum/supportforen/smartvisu/2116172-koordinaten%C3%BCbergabe-an-iframe-mit-google-maps-ausschnitt-im-block
+
+Solution:
+```
+<style>
+.map {
+      width: 100%;
+      height: 350px;
+      border: 0;
+    }​
+</style>
+<iframe
+       id="myDeviceMap"
+       class="map"
+       src="about:blank"
+       loading="lazy"
+       referrerpolicy="no-referrer-when-downgrade"
+       title="Location">
+</iframe>
+                    
+{{ basic.print('', ['myDevice.Latitude', 'myDevice.Longitude'], 'script', 'if (VAR1 != null && VAR2 != null) {$("#myDeviceMap").attr("src", "https://maps.google.com/maps?q=" + VAR1 + "," + VAR2 + "&z=18&output=embed"); }' ) }}
+ 
+```
